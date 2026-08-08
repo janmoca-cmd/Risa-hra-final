@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="cs" data-game-status="booting">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+  <meta name="theme-color" content="#0e6eb8" />
+  <meta name="description" content="Ríša: Block Adventure – Velká výprava. Dětská voxelová skákací hra." />
+  <title>Ríša: Block Adventure – Velká výprava v1.3.5</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="style.css?v=1.3.5" />
+</head>
+<body>
+  <div id="app">
+    <header class="hud">
+      <div class="brand">RÍŠA: BLOCK ADVENTURE</div>
+      <div class="hud-right" aria-live="polite">
+        <span>💎 <b id="diamonds">0</b>/10</span>
+        <span>❤️ <b id="lives">3</b></span>
+        <button id="musicBtn" class="hud-music" data-audio-control="all-sound" type="button" aria-label="Zvuk zapnutý. Klepnutím vypnout." aria-pressed="true" title="Zvuk zapnutý – klepnutím vypnout">🔊</button>
+      </div>
+    </header>
+
+    <main id="gameWrap">
+      <canvas id="game" width="1280" height="720" aria-label="Hra Ríša Block Adventure"></canvas>
+
+      <div id="quest" class="quest-card" aria-live="polite">
+        <div class="quest-title">AKTUÁLNÍ MISE</div>
+        <div id="questText">Vydej se za Jirichu a sbírej diamanty.</div>
+      </div>
+
+      <div class="double-jump-hint" aria-hidden="true">⬆ + ⬆ = SUPER SKOK</div>
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <div id="chapterBanner" class="chapter-banner hidden" aria-live="polite">
+        <div id="chapterTitle" class="chapter-title"></div>
+        <div id="chapterText" class="chapter-text"></div>
+      </div>
+
+      <div id="startOverlay" class="overlay">
+        <div class="panel intro">
+          <img src="assets/risa.png" class="hero-card" alt="Ríša" />
+          <div>
+            <h1>Velká Ríšova výprava</h1>
+            <p><strong>Legenda říká, že nejlepší hamburger v celém blokovém světě zmizel.</strong> Žlutý mořský kamarád ho hledá, Krteček se při pátrání ztratil a cestu obsadili Slizouni.</p>
+            <p>Ríša musí doběhnout za bráchou Jirichu, naučit se super skok, najít Krtečka, přeskákat nepřátele, projít kolem táty Jirkochu, otevřít diamantovou truhlu a vrátit hamburger.</p>
+            <div class="start-actions">
+              <button id="startBtn" class="primary" type="button" disabled>NAČÍTÁM…</button>
+              <button id="voiceTestBtn" class="secondary voice-test-btn" type="button" disabled>🎙️ TEST HLASŮ</button>
+            </div>
+            <p id="loadStatus" class="small">Připravuji obrázky a soundtrack…</p>
+            <p id="voiceStatus" class="small voice-status">🎙️ Hledám přirozený český hlas…</p>
+            <p class="small"><strong>PC:</strong> ← → nebo A/D. Skok: mezerník/↑. <strong>Dvakrát rychle skok = SUPER SKOK přibližně 2× výš.</strong><br><strong>Mobil:</strong> dvakrát rychle klepni na ⬆.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="errorOverlay" class="overlay hidden">
+        <div class="panel error-panel">
+          <h2>Hra se nenačetla</h2>
+          <p id="errorText">Zkus stránku znovu načíst.</p>
+          <button id="reloadBtn" class="primary" type="button">NAČÍST ZNOVU</button>
+        </div>
+      </div>
+
+      <div id="winOverlay" class="overlay hidden">
+        <div class="panel win">
+          <img src="assets/trophy.png" class="trophy-card" alt="Diamantový pohár" />
+          <h2>RÍŠA DOKONČIL VELKOU VÝPRAVU! 🏆</h2>
+          <p>10 diamantů posbíráno, Krteček zachráněn, Slizouni přeskákáni a legendární hamburger je zpátky.</p>
+          <p><strong>Jirichu uznává výkon. Jirkochu přiděluje +100 rodinného respektu. Ríša získává diamantový pohár!</strong></p>
+          <button id="restartBtn" class="primary" type="button">HRÁT ZNOVU</button>
+        </div>
+      </div>
+
+      <audio id="musicTrack" src="assets/ricardo_theme.mp3" preload="auto" loop playsinline></audio>
+      <div id="lyricBar" class="lyric-bar hidden" aria-live="polite"></div>
+
+      <div id="mobileControls" class="controls" aria-label="Ovládání hry">
+        <button id="leftBtn" type="button" aria-label="Doleva">◀</button>
+        <button id="jumpBtn" class="jump-button" type="button" aria-label="Skok; dvakrát pro super skok">⬆<span>×2</span></button>
+        <button id="rightBtn" type="button" aria-label="Doprava">▶</button>
+      </div>
+    </main>
+  </div>
+  <script src="game.js?v=1.3.5" defer></script>
+</body>
+</html>

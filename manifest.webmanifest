@@ -1,0 +1,11 @@
+{
+  "name": "Ríša: Block Adventure – Velká výprava",
+  "short_name": "Ríša",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#061829",
+  "theme_color": "#0e6eb8",
+  "description": "Ríša Block Adventure 2D v1.3.5 s přirozenými českými hlasovými dialogy."
+}

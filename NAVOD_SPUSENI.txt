@@ -1,0 +1,29 @@
+RÍŠA BLOCK ADVENTURE 2D v1.3.4 – NÁVOD NA SPUŠTĚNÍ
+
+NEJLEPŠÍ VARIANTA: GITHUB PAGES
+
+1) Rozbal ZIP.
+2) V GitHubu vytvoř PUBLIC repository: risa-block-adventure
+3) Add file -> Upload files.
+4) Nahraj všechny ROZBALENÉ soubory. Nenahrávej ZIP jako jeden soubor.
+5) Zkontroluj, že index.html vidíš hned v hlavním seznamu souborů.
+6) Settings -> Pages.
+7) Source: Deploy from a branch.
+8) Branch: main. Folder: /(root). Save.
+9) Počkej 1–3 minuty. GitHub zobrazí veřejný odkaz.
+10) Otevři odkaz na mobilu a klepni na HRÁT VELKOU VÝPRAVU.
+
+ZVUK NA MOBILU
+- První klepnutí na HRÁT povolí hudbu (omezení iOS/Android prohlížečů).
+- 🔊 = zapnuto, 🔇 = vypnuto.
+- Tlačítko vypíná i krátké zvukové efekty.
+- Při přepnutí do jiné aplikace nebo záložky se hudba zastaví.
+- Dvě otevřené kopie hry už nemají hrát hudbu přes sebe.
+
+OVLÁDÁNÍ
+PC: A/D nebo šipky; mezerník/nahoru = skok; 2x rychle = SUPER SKOK.
+MOBIL: tlačítka dole; 2x rychle klepnout na šipku nahoru = SUPER SKOK.
+
+
+AKTUALIZACE STARŠÍ VERZE
+Pokud nahrazuješ v1.3.3 v již existujícím GitHub repozitáři, nahraj a přepiš všechny soubory. v1.3.4 používá verzované odkazy na JS/CSS/hudbu, aby mobil nenačítal starou kopii z cache. Kdyby přesto zůstala stará verze, zavři starou záložku a stránku jednou obnov.
